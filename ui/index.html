@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Employee Record Sorting System — Interactive Merge Sort Demonstration for ADSA Micro-Project">
+    <title>Employee Sort — Merge Sort Demo | ADSA Micro-Project</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <!-- Animated Background Particles -->
+    <div class="bg-particles" id="bgParticles"></div>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="header-inner">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                        <rect x="2" y="8" width="5" height="18" rx="2" fill="#818cf8" opacity="0.6"/>
+                        <rect x="9" y="4" width="5" height="22" rx="2" fill="#a78bfa" opacity="0.8"/>
+                        <rect x="16" y="12" width="5" height="14" rx="2" fill="#c084fc" opacity="0.7"/>
+                        <rect x="23" y="2" width="5" height="24" rx="2" fill="#e879f9"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="logo-title">MergeSort<span class="accent">Demo</span></h1>
+                    <p class="logo-subtitle">ADSA Micro-Project — SAKEC</p>
+                </div>
+            </div>
+            <nav class="nav">
+                <a href="#sort" class="nav-link active" data-section="sort">Sort</a>
+                <a href="#visualize" class="nav-link" data-section="visualize">Visualize</a>
+                <a href="#complexity" class="nav-link" data-section="complexity">Complexity</a>
+                <a href="#tests" class="nav-link" data-section="tests">Tests</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+
+        <!-- ==================== SORT SECTION ==================== -->
+        <section class="section" id="sort">
+            <div class="section-header">
+                <span class="section-badge">Interactive Sorting</span>
+                <h2 class="section-title">Employee Record Sorter</h2>
+                <p class="section-desc">Generate employee data and sort using the Merge Sort algorithm. Choose a sort key and watch the data get organized instantly.</p>
+            </div>
+
+            <!-- Controls -->
+            <div class="controls-card glass-card">
+                <div class="control-group">
+                    <label class="control-label" for="datasetSize">Dataset Size</label>
+                    <div class="control-row">
+                        <input type="range" id="datasetSize" min="5" max="100" value="10" class="range-slider">
+                        <span class="range-value" id="datasetSizeValue">10</span>
+                    </div>
+                </div>
+                <div class="control-group">
+                    <label class="control-label">Sort By</label>
+                    <div class="sort-keys">
+                        <button class="key-btn active" data-key="emp_id" id="btn-emp_id">
+                            <span class="key-icon">🆔</span> Employee ID
+                        </button>
+                        <button class="key-btn" data-key="name" id="btn-name">
+                            <span class="key-icon">👤</span> Name
+                        </button>
+                        <button class="key-btn" data-key="salary" id="btn-salary">
+                            <span class="key-icon">💰</span> Salary
+                        </button>
+                        <button class="key-btn" data-key="department" id="btn-department">
+                            <span class="key-icon">🏢</span> Department
+                        </button>
+                    </div>
+                </div>
+                <div class="control-actions">
+                    <button class="btn btn-primary" id="generateBtn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+                        Generate & Sort
+                    </button>
+                    <button class="btn btn-ghost" id="useSampleBtn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                        Use Sample Data
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-row" id="statsRow" style="display:none;">
+                <div class="stat-card glass-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #818cf8, #6366f1)">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    </div>
+                    <div>
+                        <span class="stat-value" id="statRecords">—</span>
+                        <span class="stat-label">Records</span>
+                    </div>
+                </div>
+                <div class="stat-card glass-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #a78bfa, #8b5cf6)">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    </div>
+                    <div>
+                        <span class="stat-value" id="statTime">—</span>
+                        <span class="stat-label">Sort Time</span>
+                    </div>
+                </div>
+                <div class="stat-card glass-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #c084fc, #a855f7)">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                    </div>
+                    <div>
+                        <span class="stat-value" id="statComparisons">—</span>
+                        <span class="stat-label">Comparisons</span>
+                    </div>
+                </div>
+                <div class="stat-card glass-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #e879f9, #d946ef)">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+                    </div>
+                    <div>
+                        <span class="stat-value" id="statKey">—</span>
+                        <span class="stat-label">Sort Key</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tables -->
+            <div class="tables-grid" id="tablesGrid" style="display:none;">
+                <div class="table-card glass-card">
+                    <div class="table-header unsorted">
+                        <span class="table-badge unsorted">BEFORE</span>
+                        <h3>Unsorted Records</h3>
+                    </div>
+                    <div class="table-wrapper">
+                        <table id="unsortedTable">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Emp ID</th>
+                                    <th>Name</th>
+                                    <th>Department</th>
+                                    <th>Salary</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="table-card glass-card">
+                    <div class="table-header sorted">
+                        <span class="table-badge sorted">AFTER</span>
+                        <h3>Sorted Records</h3>
+                    </div>
+                    <div class="table-wrapper">
+                        <table id="sortedTable">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Emp ID</th>
+                                    <th>Name</th>
+                                    <th>Department</th>
+                                    <th>Salary</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VISUALIZE SECTION ==================== -->
+        <section class="section" id="visualize">
+            <div class="section-header">
+                <span class="section-badge">Step-by-Step</span>
+                <h2 class="section-title">Merge Sort Visualizer</h2>
+                <p class="section-desc">Watch how Merge Sort divides and conquers — splitting the array into halves and merging them back in order.</p>
+            </div>
+
+            <div class="viz-controls glass-card">
+                <div class="control-group">
+                    <label class="control-label" for="vizSize">Array Size</label>
+                    <div class="control-row">
+                        <input type="range" id="vizSize" min="4" max="16" value="8" class="range-slider">
+                        <span class="range-value" id="vizSizeValue">8</span>
+                    </div>
+                </div>
+                <div class="control-group">
+                    <label class="control-label" for="vizSpeed">Speed</label>
+                    <div class="control-row">
+                        <input type="range" id="vizSpeed" min="1" max="10" value="5" class="range-slider">
+                        <span class="range-value" id="vizSpeedValue">5x</span>
+                    </div>
+                </div>
+                <div class="control-actions">
+                    <button class="btn btn-primary" id="vizStartBtn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                        Start
+                    </button>
+                    <button class="btn btn-ghost" id="vizResetBtn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+                        Reset
+                    </button>
+                </div>
+            </div>
+
+            <!-- Visualization Stage -->
+            <div class="viz-stage glass-card" id="vizStage">
+                <div class="viz-status" id="vizStatus">Press <strong>Start</strong> to begin the visualization</div>
+                <div class="viz-bars" id="vizBars"></div>
+                <div class="viz-legend">
+                    <span class="legend-item"><span class="legend-color" style="background:#818cf8"></span> Unsorted</span>
+                    <span class="legend-item"><span class="legend-color" style="background:#f472b6"></span> Comparing</span>
+                    <span class="legend-item"><span class="legend-color" style="background:#34d399"></span> Sorted / Merged</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== COMPLEXITY SECTION ==================== -->
+        <section class="section" id="complexity">
+            <div class="section-header">
+                <span class="section-badge">Performance</span>
+                <h2 class="section-title">Complexity Analysis</h2>
+                <p class="section-desc">Benchmarks comparing Merge Sort's measured performance against theoretical O(n log n) and O(n²) curves.</p>
+            </div>
+
+            <div class="complexity-controls glass-card">
+                <button class="btn btn-primary" id="runBenchmarkBtn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+                    Run Benchmark
+                </button>
+                <div class="benchmark-progress" id="benchmarkProgress" style="display:none;">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <span class="progress-text" id="progressText">Running...</span>
+                </div>
+            </div>
+
+            <div class="chart-grid">
+                <div class="chart-card glass-card">
+                    <h3 class="chart-title">Time Complexity Comparison</h3>
+                    <div class="chart-container">
+                        <canvas id="complexityChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card glass-card">
+                    <h3 class="chart-title">Benchmark Results</h3>
+                    <div class="table-wrapper">
+                        <table id="benchmarkTable">
+                            <thead>
+                                <tr>
+                                    <th>Input Size (n)</th>
+                                    <th>Time (ms)</th>
+                                    <th>n log₂ n</th>
+                                    <th>n²</th>
+                                </tr>
+                            </thead>
+                            <tbody id="benchmarkBody">
+                                <tr><td colspan="4" class="empty-msg">Click "Run Benchmark" to start</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Complexity info cards -->
+            <div class="info-cards">
+                <div class="info-card glass-card">
+                    <div class="info-header">
+                        <span class="info-badge best">Best Case</span>
+                        <code>O(n log n)</code>
+                    </div>
+                    <p>Even when the data is already sorted, Merge Sort still divides and merges — leading to the same O(n log n) time.</p>
+                </div>
+                <div class="info-card glass-card">
+                    <div class="info-header">
+                        <span class="info-badge avg">Average Case</span>
+                        <code>O(n log n)</code>
+                    </div>
+                    <p>Consistently efficient for random data. The divide-and-conquer approach guarantees n log n comparisons on average.</p>
+                </div>
+                <div class="info-card glass-card">
+                    <div class="info-header">
+                        <span class="info-badge worst">Worst Case</span>
+                        <code>O(n log n)</code>
+                    </div>
+                    <p>Unlike Bubble/Selection sort (O(n²)), Merge Sort's worst case remains O(n log n), making it ideal for large datasets.</p>
+                </div>
+                <div class="info-card glass-card">
+                    <div class="info-header">
+                        <span class="info-badge space">Space</span>
+                        <code>O(n)</code>
+                    </div>
+                    <p>Merge Sort requires additional O(n) memory for the temporary arrays used during the merge step.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TESTS SECTION ==================== -->
+        <section class="section" id="tests">
+            <div class="section-header">
+                <span class="section-badge">Validation</span>
+                <h2 class="section-title">Test Cases</h2>
+                <p class="section-desc">Automated test suite verifying the correctness, stability, and performance of the Merge Sort implementation.</p>
+            </div>
+
+            <div class="tests-controls glass-card">
+                <button class="btn btn-primary" id="runTestsBtn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    Run All Tests
+                </button>
+            </div>
+
+            <div class="tests-grid" id="testsGrid">
+                <!-- Tests will be rendered here -->
+                <div class="test-placeholder glass-card">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.3"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    <p>Click "Run All Tests" to validate the sorting algorithm</p>
+                </div>
+            </div>
+
+            <div class="tests-summary glass-card" id="testsSummary" style="display:none;">
+                <div class="summary-item">
+                    <span class="summary-label">Total Tests</span>
+                    <span class="summary-value" id="totalTests">—</span>
+                </div>
+                <div class="summary-item passed">
+                    <span class="summary-label">Passed</span>
+                    <span class="summary-value" id="passedTests">—</span>
+                </div>
+                <div class="summary-item failed">
+                    <span class="summary-label">Failed</span>
+                    <span class="summary-value" id="failedTests">—</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Total Time</span>
+                    <span class="summary-value" id="totalTime">—</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <p>Employee Record Sorting System — ADSA Micro-Project © 2026</p>
+            <p class="footer-tech">Built with Merge Sort • O(n log n) Complexity</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
